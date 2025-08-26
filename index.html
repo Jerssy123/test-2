@@ -4,23 +4,171 @@
   <meta charset="UTF-8" />
   <title>VocaTest - Test Vocacional</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome para iconos (solo si usas iconos en becas y admisión) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="scripts/index.js" defer></script>
 </head>
 <body>
-<!-- Ejemplo de estructura para el inicio -->
-<div class="container" id="inicio">
-  <img src="logo-colegio.png" class="logo-colegio" alt="Logo Colegio" />
-  <h1 class="titulo-vocatest">Vocatest</h1>
-  <img src="logo-Vocatest.png" class="logo-Vocatest" alt="Logo VocaTest" />
-  <p class="eslogan">¡Descubre tu futuro hoy!</p>
-  <button id="btnIniciar">Iniciar</button>
-</div>
+  <!-- INICIO -->
+  <div class="container" id="inicio">
+    <img src="logo-colegio.png" class="logo-colegio" alt="Logo Colegio" />
+    <h1 class="titulo-vocatest">Vocatest</h1>
+    <img src="logo-Vocatest.png" class="logo-Vocatest" alt="Logo VocaTest" />
+    <p class="eslogan">¡Descubre tu futuro hoy!</p>
+    <button id="btnIniciar">Iniciar</button>
+  </div>
 
   <!-- Selección de nivel educativo -->
   <div class="container" id="nivel-educativo" style="display:none;">
     <h2>Selecciona tu nivel educativo</h2>
     <button class="nivel-btn" data-nivel="bachillerato">Bachillerato</button>
     <button class="nivel-btn" data-nivel="basica-superior">Básica Superior</button>
+  </div>
+
+  <!-- TEST BACHILLERATO -->
+  <div class="container" id="test-bachillerato" style="display:none;">
+    <img src="logo-Vocatest.png" class="logo-Vocatest" />
+    <h2>Responde las siguientes preguntas</h2>
+    <form id="formulario"></form>
+    <button id="finalizar">Finalizar Test</button>
+  </div>
+
+  <!-- TEST BASICA SUPERIOR -->
+  <div class="container" id="test-basica-superior" style="display:none;">
+    <img src="logo-Vocatest.png" class="logo-Vocatest" alt="Logo Vocatest" />
+    <h2>Test de Orientación para Básica Superior</h2>
+    <form id="formulario-bs"></form>
+    <button id="finalizar-bs" type="button">Finalizar</button>
+  </div>
+
+  <!-- RESULTADO BACHILLERATO -->
+  <div class="container" id="resultado-bachillerato" style="display:none;">
+    <img src="logo-Vocatest.png" class="logo-Vocatest" />
+    <h2 id="area" class="resultado-area"></h2>
+    <div id="carreras"></div>
+    <div id="universidades"></div>
+    <a href="#" class="info-link" id="link-becas-admision">Información de becas y proceso de admisión para universidades públicas</a>
+  </div>
+
+  <!-- RESULTADO BASICA SUPERIOR -->
+  <div class="container" id="resultado-basica-superior" style="display:none;">
+    <img src="logo-Vocatest.png" class="logo-Vocatest" alt="Logo Vocatest" />
+    <h2>¡Felicidades! Tu especialidad recomendada es:</h2>
+    <div id="resultado-bs" class="resultado-area"></div>
+    <div id="descripcion-bs" class="subtitulo-area"></div>
+    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 30px;">
+      <button id="btn-carreras-bs">Conocer carreras de tu especialidad</button>
+      <button id="btn-volver-inicio">Volver al inicio</button>
+    </div>
+  </div>
+
+  <!-- BECAS Y ADMISION -->
+  <div class="container" id="becas-admision" style="display:none;">
+    <h2>Obtén información acerca de:</h2>
+    <button id="btn-becas">Becas</button>
+    <button id="btn-admision">Admisión</button>
+  </div>
+
+  <!-- BECAS -->
+  <div class="container" id="becas" style="display:none;">
+    <img src="logo-Vocatest.png" class="logo-Vocatest" alt="Logo Vocatest" />
+    <h2>Universidades que ofrecen becas en Ecuador</h2>
+    <ul>
+      <li>
+        <strong>ESPOL</strong>: Becas académicas, deportivas y de inclusión social.
+        <a href="https://www.espol.edu.ec/es/admision/" target="_blank">Más información</a>
+        <div class="redes">
+          <a href="https://www.facebook.com/espol" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+          <a href="https://www.instagram.com/espol1/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </li>
+      <li>
+        <strong>Universidad Católica Santiago de Guayaquil (UCSG)</strong>: Becas por excelencia académica y ayuda económica.
+        <a href="https://www.ucsg.edu.ec/la-universidad/" target="_blank">Más información</a>
+        <div class="redes">
+          <a href="https://www.facebook.com/share/16xWf73G7p/" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+          <a href="https://www.instagram.com/ucsgye/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </li>
+      <li>
+        <strong>Universidad Salesiana (UPS)</strong>: Becas para estudiantes destacados y de bajos recursos.
+        <a href="https://www.ups.edu.ec/" target="_blank">Más información</a>
+        <div class="redes">
+          <a href="https://www.facebook.com/UPSalesianaEc" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+          <a href="https://www.instagram.com/upsalesianaec/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </li>
+      <li>
+        <strong>Universidad de Guayaquil</strong>: Becas de inclusión, mérito y necesidades especiales.
+        <a href="https://admision.ug.edu.ec/" target="_blank">Más información</a>
+        <div class="redes">
+          <a href="https://www.facebook.com/UdeGuayaquil" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+          <a href="https://www.instagram.com/universidad_guayaquil/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </li>
+      <li>
+        <strong>Universidad Técnica Particular de Loja (UTPL)</strong>: Becas por rendimiento académico y apoyo social.
+        <a href="https://www.utpl.edu.ec/" target="_blank">Más información</a>
+        <div class="redes">
+          <a href="https://www.facebook.com/utploficial" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+          <a href="https://www.instagram.com/utpl/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a> 
+        </div>
+      </li>
+      <li>
+        <strong>Universidad Central del Ecuador</strong>: Becas de excelencia y apoyo económico.
+        <a href="https://www.uce.edu.ec/" target="_blank">Más información</a>
+        <div class="redes">
+          <a href="https://www.facebook.com/lacentralec" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+          <a href="https://www.instagram.com/laucentralec/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a> 
+        </div>
+      </li>
+    </ul>
+    <button id="btn-volver-becas-admision">Volver</button>
+  </div>
+
+  <!-- ADMISION -->
+  <div class="container" id="admision" style="display:none;">
+    <img src="logo-Vocatest.png" class="logo-Vocatest" alt="Logo Vocatest" />
+    <h1>Proceso de Admision para Universidades Publicas</h1>
+    <h3>Etapas del proceso de admisión </h3>
+    <p>
+      • <strong>Registro Nacional:</strong> obligatorio para todos los aspirantes que deseen acceder a la 
+      educación superior pública del país. <p></p>
+      • <strong>Inscripción:</strong> realiza cada institución de educación superior, en el caso de Institutos 
+      Superiores públicos, la inscripción realiza la Senescyt. <p></p>
+      • <strong>Evaluación:</strong> realiza cada institución de educación superior, en el caso de Institutos 
+      Superiores públicos, la evaluación realiza la Senescyt. <p></p>
+      • <strong>Postulación:</strong> realiza cada institución de educación superior, en el caso de Institutos 
+      Superiores públicos, la postulación realiza la Senescyt. <p></p>
+      • <strong>Aceptación de cupo:</strong> se realiza en la plataforma unificada de aceptación de cupos. <p></p>
+      • <strong>Matriculación:</strong> realiza cada institución de educación superior.
+    </p>
+    <h3>¿Para qué sirve?</h3>
+    <ul>
+      <li>Inscribirte en el proceso de admisión a universidades públicas.</li>
+      <li>Acceder a becas y ayudas estatales.</li>
+      <li>Actualizar y consultar tus datos académicos.</li>
+      <li>Participar en procesos de postulación y asignación de cupos.</li>
+    </ul>
+    <h3>¿Cómo registrarse?</h3>
+    <ol>
+      <li>Ingresa al portal oficial: <a href="https://www.registrounicoedusup.gob.ec/." target="_blank">registro.senescyt.gob.ec</a></li>
+      <li>Crea una cuenta con tus datos personales y correo electrónico.</li>
+      <li>Verifica tu correo y completa la información solicitada.</li>
+      <li>Guarda tu usuario y contraseña para futuros procesos.</li>
+    </ol>
+    <div class="redes">
+      <a href="https://www.facebook.com/EduSuperiorEc" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+      <a href="https://www.instagram.com/edusuperior.ec/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a> 
+    </div>
+    <button id="btn-volver-becas-admision2">Volver</button>
+  </div>
+
+  <!-- DETALLE CARRERA -->
+  <div class="container" id="detalle-carrera" style="display:none;">
+    <h2 id="titulo-carrera"></h2>
+    <div id="detalle-carrera-content"></div>
+    <button id="btn-volver-carreras">Volver</button>
   </div>
 </body>
 </html>
